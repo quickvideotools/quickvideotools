@@ -92,9 +92,9 @@ export const faqs: FaqItem[] = [
       "Yes. The core online video tools are free to use. You can work with your own files without creating an account.",
   },
   {
-    question: "Are the tools working yet?",
+    question: "Is the MP4 to MP3 converter working?",
     answer:
-      "Not yet. This is the website foundation. The in-browser video processing tools are launching soon — the interface you see is an honest preview of what's coming.",
+      "Yes — the MP4 to MP3 converter is live now. Upload an MP4, MOV, or WebM file you own and it converts to MP3 entirely in your browser. More tools are in development and will be added soon.",
   },
   {
     question: "What kind of videos can I use?",

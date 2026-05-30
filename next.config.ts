@@ -23,7 +23,13 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        // Exact tool page document
+        // Homepage — converter is embedded in the hero panel, so it also
+        // needs cross-origin isolation (SharedArrayBuffer requirement).
+        source: "/",
+        headers: COEP_HEADERS,
+      },
+      {
+        // Dedicated tool page
         source: "/tools/mp4-to-mp3",
         headers: COEP_HEADERS,
       },

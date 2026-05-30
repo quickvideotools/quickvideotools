@@ -23,9 +23,9 @@ export default function ToolsPage() {
         crumbs={[{ name: "Tools", href: "/tools" }]}
         description={
           <p>
-            A focused, growing toolkit for the video files you own — convert,
-            compress, trim, resize, and more. Every tool is being built to run
-            in your browser. Processing features are coming soon.
+            A focused, growing toolkit for the video files you own. The MP4 to
+            MP3 converter is live now — more tools are in development and coming
+            soon.
           </p>
         }
       />

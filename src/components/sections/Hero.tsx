@@ -26,8 +26,8 @@ export function Hero() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-xl text-pretty text-lg leading-relaxed text-muted lg:mx-0">
-            Convert, compress, trim, resize, and manage your own video files
-            directly in your browser.
+            Convert your own video files to MP3, compress, trim, and more —
+            all processed directly in your browser.
           </p>
 
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:items-start">
