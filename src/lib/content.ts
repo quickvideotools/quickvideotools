@@ -118,37 +118,21 @@ export const faqs: FaqItem[] = [
   },
 ];
 
-export type BlogPost = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: string;
-  readTime: string;
-};
-
-export const blogPosts: BlogPost[] = [
+/** Extra questions for the dedicated FAQ page, combined with `faqs` above. */
+export const extraFaqs: FaqItem[] = [
   {
-    slug: "compress-video-without-losing-quality",
-    title: "How to compress video without wrecking the quality",
-    excerpt:
-      "A practical look at bitrate, resolution, and codecs so your clips stay sharp while getting smaller.",
-    category: "Guides",
-    readTime: "5 min read",
+    question: "Who is QuickVideoTools for?",
+    answer:
+      "Everyday creators, students, and professionals who want simple, honest tools for the video files they own — without installing software.",
   },
   {
-    slug: "best-aspect-ratios-for-social",
-    title: "The best aspect ratios for reels, shorts, and feed posts",
-    excerpt:
-      "Vertical, square, or widescreen? A simple cheat sheet for framing video for every platform.",
-    category: "Creators",
-    readTime: "4 min read",
+    question: "Do you support downloading from social or streaming platforms?",
+    answer:
+      "No. QuickVideoTools is not a platform downloader. It is built for files you own or have permission to process, and direct public media file links you are permitted to use.",
   },
   {
-    slug: "mp4-vs-webm",
-    title: "MP4 vs WebM: which format should creators choose?",
-    excerpt:
-      "Understand the trade-offs between the two most common web video formats and when to use each.",
-    category: "Formats",
-    readTime: "6 min read",
+    question: "Will there be paid features later?",
+    answer:
+      "The core tools are planned to stay free. Optional premium features and advertising may be introduced in the future, with the required consent and approvals in place.",
   },
 ];

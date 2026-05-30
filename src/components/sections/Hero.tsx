@@ -31,7 +31,7 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:items-start">
-            <Button href="/#tools" size="lg" className="w-full sm:w-auto">
+            <Button href="/tools" size="lg" className="w-full sm:w-auto">
               Explore Tools
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Button>

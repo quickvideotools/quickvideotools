@@ -9,9 +9,32 @@ export const site = {
     "Free online video tools for creators. Convert, compress, trim, resize, and manage your own video files directly in your browser. No sign-up required.",
 } as const;
 
+/** Primary header navigation. */
 export const nav = [
-  { label: "Tools", href: "/#tools" },
-  { label: "How It Works", href: "/#how-it-works" },
-  { label: "Benefits", href: "/#benefits" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "Tools", href: "/tools" },
+  { label: "Blog", href: "/blog" },
+  { label: "FAQ", href: "/faq" },
+  { label: "About", href: "/about" },
 ] as const;
+
+/** Footer link groups. */
+export const footerNav: { heading: string; links: { label: string; href: string }[] }[] = [
+  {
+    heading: "Explore",
+    links: [
+      { label: "All Tools", href: "/tools" },
+      { label: "Blog", href: "/blog" },
+      { label: "FAQ", href: "/faq" },
+      { label: "About", href: "/about" },
+    ],
+  },
+  {
+    heading: "Company",
+    links: [
+      { label: "Contact", href: "/contact" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms & Conditions", href: "/terms" },
+      { label: "Disclaimer", href: "/disclaimer" },
+    ],
+  },
+];

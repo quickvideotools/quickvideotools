@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
-import type { BlogPost } from "@/lib/content";
+import type { Article } from "@/lib/blog";
 
-export function BlogCard({ post }: { post: BlogPost }) {
+type BlogCardPost = Pick<
+  Article,
+  "slug" | "title" | "excerpt" | "category" | "readTime"
+>;
+
+export function BlogCard({ post }: { post: BlogCardPost }) {
   return (
     <Card interactive className="group flex h-full flex-col">
       {/* Visual placeholder for a future cover image */}

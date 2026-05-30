@@ -53,7 +53,7 @@ export function Header() {
         </nav>
 
         <div className="hidden md:block">
-          <Button href="/#tools" size="sm">
+          <Button href="/tools" size="sm">
             Explore Tools
           </Button>
         </div>
@@ -93,7 +93,7 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <Button href="/#tools" className="mt-2 w-full" onClick={() => setOpen(false)}>
+          <Button href="/tools" className="mt-2 w-full" onClick={() => setOpen(false)}>
             Explore Tools
           </Button>
         </nav>
