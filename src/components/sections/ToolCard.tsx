@@ -24,9 +24,19 @@ export function ToolCard({ tool }: { tool: Tool }) {
             <Icon className="h-6 w-6" aria-hidden />
           </span>
           <span className="flex items-center gap-2">
-            <span className="rounded-full border border-border bg-base-2/60 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-muted-dim">
-              Soon
-            </span>
+            {tool.status === "live" ? (
+              <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-emerald-400">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                </span>
+                Available now
+              </span>
+            ) : (
+              <span className="rounded-full border border-border bg-base-2/60 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-muted-dim">
+                Soon
+              </span>
+            )}
             <ArrowUpRight className="h-5 w-5 text-muted-dim transition-colors group-hover:text-cyan-bright" aria-hidden />
           </span>
         </div>

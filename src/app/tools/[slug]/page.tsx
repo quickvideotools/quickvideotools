@@ -7,7 +7,9 @@ import { buildMetadata } from "@/lib/seo";
 type Params = { slug: string };
 
 export function generateStaticParams(): Params[] {
-  return tools.map((t) => ({ slug: t.slug }));
+  // Live tools have dedicated static pages under /tools/[tool-slug]/page.tsx
+  // and must be excluded here to avoid route conflicts.
+  return tools.filter((t) => t.status !== "live").map((t) => ({ slug: t.slug }));
 }
 
 export const dynamicParams = false;

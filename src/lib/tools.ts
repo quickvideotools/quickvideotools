@@ -43,6 +43,11 @@ export type Tool = {
   related: string[];
   /** Shown in the homepage featured grid. */
   featured?: boolean;
+  /**
+   * 'live'         — tool is functional; shows "Available now" badge.
+   * 'coming-soon'  — placeholder UI only; shows "Soon" badge (default).
+   */
+  status?: "live" | "coming-soon";
   metaTitle: string;
   metaDescription: string;
 };
@@ -69,68 +74,83 @@ export const tools: Tool[] = [
   {
     slug: "mp4-to-mp3",
     name: "MP4 to MP3",
-    h1: "MP4 to MP3 Converter — Extract Audio From Your Videos",
-    tagline: "Pull a clean MP3 audio track out of your own MP4 videos.",
+    h1: "MP4 to MP3 Converter — Extract Audio in Your Browser",
+    tagline: "Convert your own MP4, MOV or WebM video to MP3 audio — free, in your browser.",
     intro: [
-      "An MP4 to MP3 converter lets you keep just the sound from a video you own — perfect for turning a recorded talk, music practice session, podcast clip, or voice memo video into a portable audio file.",
-      "QuickVideoTools is building this as a browser-based tool, so you can prepare your audio without installing heavy software. For now, the interface below is a preview while the processing feature is finalised.",
+      "Convert a video file you own into a portable MP3 audio track — right in your browser. No uploads, no accounts, no software to install. The conversion runs locally using WebAssembly, so your file never leaves your device.",
+      "Upload an MP4, MOV or WebM file up to 100 MB, click Convert, and download your MP3. Ideal for extracting audio from talks, music sessions, voice memos, and any other recordings you own.",
     ],
     icon: Music,
     accent: "from-electric to-cyan",
-    inputMode: "both",
+    inputMode: "upload",
     supportedFormats: [
-      { label: "Video input", items: ["MP4", "MOV", "WebM", "MKV"] },
-      { label: "Audio output", items: ["MP3", "WAV", "AAC"] },
+      { label: "Video input", items: ["MP4", "MOV", "WebM"] },
+      { label: "Audio output", items: ["MP3"] },
+      { label: "Max file size", items: ["100 MB"] },
     ],
     steps: [
       {
         title: "Add your video",
         description:
-          "Upload an MP4 you own, or paste a direct public link to a video you are permitted to use.",
+          "Drop or browse for an MP4, MOV or WebM file you own — up to 100 MB.",
       },
       {
-        title: "Pick your audio settings",
+        title: "Click Convert to MP3",
         description:
-          "Choose your output format and quality. These controls arrive when processing goes live.",
+          "Your file is processed locally in your browser using WebAssembly. Nothing is uploaded — conversion happens on your device.",
       },
       {
-        title: "Extract and save",
+        title: "Download your MP3",
         description:
-          "Preview the result and save your audio file, ready to listen to or share.",
+          "When conversion is complete, click Download MP3 to save your audio file.",
       },
     ],
     benefits: [
       {
-        title: "Keep just the sound",
+        title: "Stays on your device",
         description:
-          "Great for interviews, lectures, and music sessions where you only need the audio.",
+          "Conversion runs entirely in your browser using WebAssembly — your video is never uploaded to any server.",
       },
       {
-        title: "Lightweight files",
+        title: "Lightweight audio files",
         description:
-          "Audio is far smaller than video, making it easy to store and share.",
+          "Audio is far smaller than video, making it easy to store, share, and listen to anywhere.",
       },
       {
-        title: "No installs",
+        title: "No installs needed",
         description:
-          "Designed to run in your browser on desktop and mobile — nothing to download.",
+          "Works in your browser on desktop and mobile — nothing to download or set up.",
       },
     ],
     faqs: [
-      COMING_SOON_FAQ("MP4 to MP3 converter"),
       {
-        question: "Which video formats can I convert?",
+        question: "Is my file uploaded to a server?",
         answer:
-          "The tool is being built to accept common formats such as MP4, MOV, WebM, and MKV, and to output MP3, WAV, or AAC audio.",
+          "No. The entire conversion runs locally in your browser using WebAssembly. Your video file is never sent to QuickVideoTools servers or any third party.",
+      },
+      {
+        question: "What file size is supported?",
+        answer:
+          "The free browser-based converter supports files up to 100 MB. Larger files are not supported in this version.",
+      },
+      {
+        question: "Which video formats are accepted?",
+        answer:
+          "The converter accepts MP4, MOV, and WebM files that contain an audio track. Output is MP3 at 192 kbps stereo.",
       },
       RESPONSIBLE_FAQ,
-      FREE_FAQ,
+      {
+        question: "Is it free?",
+        answer:
+          "Yes. The MP4 to MP3 converter is free to use with no account required.",
+      },
     ],
     related: ["audio-cutter", "video-compressor", "mute-video"],
     featured: true,
-    metaTitle: "MP4 to MP3 Converter — Extract Audio Online",
+    status: "live",
+    metaTitle: "MP4 to MP3 Converter — Free, In-Browser Audio Extraction",
     metaDescription:
-      "Convert your own MP4 videos to MP3 audio online. Free, browser-based, and creator-friendly. Processing feature coming soon to QuickVideoTools.",
+      "Convert your own MP4, MOV or WebM video to MP3 audio free, directly in your browser. No uploads, no sign-up. Files stay on your device. Supports up to 100 MB.",
   },
   {
     slug: "video-compressor",

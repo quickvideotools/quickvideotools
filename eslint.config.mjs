@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Emscripten-generated FFmpeg core — copied from @ffmpeg/core by
+    // `npm run copy-ffmpeg`.  Not authored code; linting it produces
+    // hundreds of false-positive warnings/errors.
+    "public/ffmpeg/**",
   ]),
 ]);
 

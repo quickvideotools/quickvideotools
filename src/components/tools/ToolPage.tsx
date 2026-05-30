@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { FileCheck2, ListChecks, Sparkles } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -22,7 +23,14 @@ const ACTION_LABELS: Record<string, string> = {
   "direct-public-video-url": "Load file",
 };
 
-export function ToolPage({ tool }: { tool: Tool }) {
+export function ToolPage({
+  tool,
+  converter,
+}: {
+  tool: Tool;
+  /** Optional real converter UI — replaces the ToolWorkspace placeholder when provided. */
+  converter?: ReactNode;
+}) {
   const related = relatedToolsFor(tool);
 
   return (
@@ -44,14 +52,16 @@ export function ToolPage({ tool }: { tool: Tool }) {
         <AdSlot format="banner" slotId={`tool-${tool.slug}-top`} />
       </Section>
 
-      {/* Tool interface placeholder + disclaimer */}
+      {/* Tool interface (real converter or placeholder) + disclaimer */}
       <Section className="pb-4">
         <div className="mx-auto max-w-2xl">
-          <ToolWorkspace
-            toolName={tool.name}
-            inputMode={tool.inputMode}
-            actionLabel={ACTION_LABELS[tool.slug] ?? "Start"}
-          />
+          {converter ?? (
+            <ToolWorkspace
+              toolName={tool.name}
+              inputMode={tool.inputMode}
+              actionLabel={ACTION_LABELS[tool.slug] ?? "Start"}
+            />
+          )}
           <DisclaimerNotice className="mt-6" />
         </div>
       </Section>
